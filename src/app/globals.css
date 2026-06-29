@@ -1,26 +1,163 @@
 @import "tailwindcss";
 
+@theme {
+  --color-background: #FAFAF8;
+  --color-surface: #FFFFFF;
+  --color-surface-raised: #F5F4F0;
+  --color-primary-text: #1C1917;
+  --color-secondary-text: #78716C;
+  --color-muted-text: #A8A29E;
+  --color-border-custom: #E7E5E4;
+  --color-border-strong: #D6D3D1;
+  --color-primary-accent: #D97706;
+  --color-accent-hover: #B45309;
+  --color-accent-soft: #FEF3C7;
+  --color-slate-dark: #292524;
+  --color-slate-mid: #44403C;
+  --color-success-custom: #16A34A;
+  --color-error-custom: #DC2626;
+  
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-dm-serif-display), Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-mono: var(--font-geist-mono), monospace;
+  
+  --radius-badge: 4px;
+  --radius-button: 8px;
+  --radius-card: 12px;
+  --radius-modal: 16px;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #FAFAF8;
+  --foreground: #1C1917;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+  font-family: var(--font-sans);
+  line-height: 1.7;
+}
+
+/* Warm tinted shadows */
+.shadow-card-resting {
+  box-shadow: 0 1px 3px rgba(28, 25, 23, 0.06), 0 1px 2px rgba(28, 25, 23, 0.04);
+}
+
+.shadow-card-hover {
+  box-shadow: 0 8px 24px rgba(28, 25, 23, 0.10);
+  border-color: #D6D3D1;
+}
+
+.shadow-glow-amber {
+  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.20);
+}
+
+.shadow-nav {
+  box-shadow: 0 1px 0 rgba(28, 25, 23, 0.04);
+}
+
+/* Background textures */
+.dot-grid-bg {
+  background-color: #FAFAF8;
+  background-image: radial-gradient(rgba(217, 119, 6, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.bg-surface-raised {
+  background-color: #F5F4F0;
+}
+
+/* Custom premium scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAFAF8;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #E7E5E4;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D6D3D1;
+}
+
+/* Glassmorphism navbar */
+.glassmorphism {
+  background-color: rgba(250, 250, 248, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* CSS-only link underline transition */
+.link-underline {
+  position: relative;
+}
+
+.link-underline::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  transform: scaleX(0);
+  height: 1.5px;
+  bottom: -2px;
+  left: 0;
+  background-color: #1C1917;
+  transform-origin: bottom left;
+  transition: transform 150ms ease-out;
+}
+
+.link-underline:hover::after {
+  transform: scaleX(1);
+}
+
+.link-underline-amber::after {
+  background-color: #D97706;
+}
+
+/* CSS-only Button Shimmer */
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.shimmer-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  transform: translateX(-100%);
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.2) 20%,
+    rgba(255, 255, 255, 0.5) 60%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+.shimmer-btn:hover::after {
+  animation: shimmer 800ms ease-out forwards;
+}
+
+/* Heading letter spacings */
+h1, h2 {
+  letter-spacing: -0.02em;
 }
