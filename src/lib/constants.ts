@@ -12,6 +12,7 @@ export interface Project {
   category: string;
   tags: string[];
   image: string;
+  previewUrl?: string;
   problem: string;
   solution: string;
   role: string;

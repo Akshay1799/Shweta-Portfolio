@@ -80,7 +80,20 @@ export default function ProjectsPage() {
                     <span className="bg-accent-soft text-accent-hover px-2.5 py-0.5 rounded-badge text-[11px] font-semibold">
                       {project.category}
                     </span>
-                    <span className="text-[9px] font-sans text-muted-text font-bold uppercase tracking-wider">Production</span>
+                    {project['previewUrl'] ? (
+                      <a
+                        href={project.previewUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[9px] font-sans text-muted-text font-bold uppercase tracking-wider hover:text-primary-accent"
+                      >
+                        Preview
+                      </a>
+                    ) : (
+                      <Link href={`/projects/${project.slug}`} className="text-[9px] font-sans text-muted-text font-bold uppercase tracking-wider hover:text-primary-accent">
+                        Preview
+                      </Link>
+                    )}
                   </div>
 
                   <h2 className="text-xl font-bold text-primary-text group-hover:text-primary-accent transition-colors">

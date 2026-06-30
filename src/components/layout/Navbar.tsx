@@ -72,7 +72,7 @@ export const Navbar: React.FC = () => {
 
         {/* Desktop CTAs */}
         <div className="hidden md:flex items-center space-x-4">
-          <a href="/documents/Shweta_Ladne_Resume.pdf" download="Shweta_Ladne_Resume.pdf">
+          <a href="/documents/Shweta-Ladne-Resume.pdf" target="_blank" rel="noopener noreferrer">
             <Button variant="outline" size="sm" className="border-primary-accent text-primary-accent hover:bg-accent-soft hover:border-accent-hover hover:text-accent-hover gap-1">
               Resume <ArrowUpRight className="w-4 h-4" />
             </Button>
@@ -121,11 +121,11 @@ export const Navbar: React.FC = () => {
                 );
               })}
               <div className="pt-4 flex flex-col space-y-3 px-3">
-                <a href="/documents/Shweta_Ladne_Resume.pdf" download="Shweta_Ladne_Resume.pdf" className="w-full">
-                  <Button variant="outline" size="md" className="w-full gap-1 border-primary-accent text-primary-accent hover:bg-accent-soft hover:border-accent-hover hover:text-accent-hover">
-                    Resume <ArrowUpRight className="w-4 h-4" />
-                  </Button>
-                </a>
+                  <a href="/documents/Shweta-Ladne-Resume.pdf" target="_blank" rel="noopener noreferrer" className="w-full">
+                    <Button variant="outline" size="md" className="w-full gap-1 border-primary-accent text-primary-accent hover:bg-accent-soft hover:border-accent-hover hover:text-accent-hover">
+                      Resume <ArrowUpRight className="w-4 h-4" />
+                    </Button>
+                  </a>
                 <Link href="/contact" className="w-full">
                   <Button variant="primary" size="md" className="w-full">
                     Hire Me

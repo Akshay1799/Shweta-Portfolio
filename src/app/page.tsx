@@ -95,11 +95,7 @@ export default function HomePage() {
                   View Projects
                 </Button>
               </Link>
-              <a href="/documents/Shweta_Ladne_Resume.pdf" download="Shweta_Ladne_Resume.pdf" className="w-full sm:w-auto">
-                <Button variant="text" size="lg" className="w-full gap-2 text-secondary-text hover:text-primary-text">
-                  <Download className="w-4 h-4" /> Download Resume
-                </Button>
-              </a>
+             88
             </div>
 
             {/* Technology chips */}
@@ -345,7 +341,20 @@ export default function HomePage() {
                     <span className="bg-accent-soft text-accent-hover px-2.5 py-0.5 rounded-badge text-[11px] font-semibold">
                       {project.category}
                     </span>
-                    <span className="text-[9px] font-sans text-muted-text font-bold uppercase tracking-wider">Production</span>
+                    {project['previewUrl'] ? (
+                      <a
+                        href={project.previewUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[9px] font-sans text-muted-text font-bold uppercase tracking-wider hover:text-primary-accent"
+                      >
+                        Preview
+                      </a>
+                    ) : (
+                      <Link href={`/projects/${project.slug}`} className="text-[9px] font-sans text-muted-text font-bold uppercase tracking-wider hover:text-primary-accent">
+                        Preview
+                      </Link>
+                    )}
                   </div>
                   
                   <h3 className="text-base font-bold text-primary-text group-hover:text-primary-accent transition-colors">
