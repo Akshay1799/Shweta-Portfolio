@@ -95,7 +95,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
           <span className="text-xs text-muted-text font-bold uppercase tracking-wider">Case Study</span>
         </div>
         
-        <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-primary-text font-serif leading-tight">
+        <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-primary-text leading-tight">
           {project.name}
         </h1>
         
@@ -140,7 +140,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
             <h2 className="text-xl font-bold text-primary-text flex items-center gap-2">
               <Cpu className="w-5 h-5 text-primary-accent" /> Systems Architecture
             </h2>
-            <p className="text-xs text-secondary-text leading-relaxed font-mono bg-white p-4 rounded-card border border-border-custom shadow-card-resting">
+            <p className="text-xs text-secondary-text leading-relaxed bg-white p-4 rounded-card border border-border-custom shadow-card-resting">
               {project.architecture}
             </p>
           </section>
@@ -186,7 +186,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
               </h4>
               <div className="flex flex-wrap gap-1.5">
                 {project.tags.map((tag) => (
-                  <span key={tag} className="text-[10px] font-mono text-secondary-text bg-surface-raised border border-border-custom px-2 py-0.5 rounded-badge">
+                  <span key={tag} className="text-[10px] text-secondary-text bg-surface-raised border border-border-custom px-2 py-0.5 rounded-badge">
                     {tag}
                   </span>
                 ))}
@@ -210,7 +210,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
                 
                 return (
                   <div key={idx} className="space-y-1">
-                    <div className="text-3xl font-extrabold text-primary-accent font-mono leading-none">
+                    <div className="text-3xl font-extrabold text-primary-accent leading-none">
                       {value}
                     </div>
                     <div className="text-xs text-secondary-text font-medium leading-tight">

@@ -28,6 +28,7 @@ export default function ContactPage() {
   const {
     register,
     handleSubmit,
+    reset,
     formState: { errors, isSubmitting }
   } = useForm<ContactFormValues>({
     resolver: zodResolver(contactSchema),
@@ -43,9 +44,30 @@ export default function ContactPage() {
   });
 
   const onSubmit = async (data: ContactFormValues) => {
-    await new Promise((resolve) => setTimeout(resolve, 800));
-    setSubmittedData(data);
-    setIsSubmitted(true);
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+
+      if (!response.ok) {
+        const result = await response.json();
+        throw new Error(result.error || 'Failed to send inquiry. Please try again.');
+      }
+
+      setSubmittedData(data);
+      setIsSubmitted(true);
+      reset();
+
+      setTimeout(() => {
+        setIsSubmitted(false);
+        setSubmittedData(null);
+      }, 2000);
+    } catch (error) {
+      console.error('Contact form submission error:', error);
+      alert('There was a problem sending your inquiry. Please try again later.');
+    }
   };
 
   const projectTypes = [
@@ -83,7 +105,7 @@ export default function ContactPage() {
           <FadeIn direction="left">
             <div className="space-y-6">
               <div className="w-12 h-[2px] bg-primary-accent" />
-              <h1 className="text-4xl font-extrabold tracking-tight text-primary-text sm:text-5xl font-serif leading-tight">
+              <h1 className="text-4xl font-extrabold tracking-tight text-primary-text sm:text-5xl font-sans leading-tight">
                 Let&apos;s Build Something Powerful Together
               </h1>
               <p className="text-base text-secondary-text leading-relaxed">
@@ -322,7 +344,7 @@ export default function ContactPage() {
                     </div>
                     
                     <div className="space-y-2">
-                      <h2 className="text-2xl font-bold text-primary-text font-serif">Project Inquiry Submitted!</h2>
+                      <h2 className="text-2xl font-bold text-primary-text font-sans">Project Inquiry Submitted!</h2>
                       <p className="text-sm text-secondary-text max-w-md mx-auto leading-relaxed">
                         Thank you, {submittedData?.name}. I have received your request and will review the specifications. Check your inbox at {submittedData?.email} for a confirmation.
                       </p>
@@ -343,7 +365,7 @@ export default function ContactPage() {
                       <div><span className="text-secondary-text font-medium">Timeline:</span> <span className="font-bold text-primary-text">{submittedData?.timeline}</span></div>
                       <div>
                         <span className="text-secondary-text font-medium block mb-1">Message:</span>
-                        <p className="bg-white p-3 rounded border border-border-custom text-primary-text font-serif italic text-xs leading-relaxed">
+                        <p className="bg-white p-3 rounded border border-border-custom text-primary-text font-sans italic text-xs leading-relaxed">
                           &quot;{submittedData?.message}&quot;
                         </p>
                       </div>

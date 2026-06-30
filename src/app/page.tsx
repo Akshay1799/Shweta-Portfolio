@@ -1,5 +1,9 @@
-import React from 'react';
+'use client';
+
+import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
+import { gsap } from 'gsap';
+import { motion } from 'framer-motion';
 import { ArrowRight, Download, CheckCircle, Sparkles, Server, Zap } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { ProjectCardImage } from '@/components/ui/ProjectCardImage';
@@ -31,6 +35,36 @@ export default function HomePage() {
     { name: "REST APIs", icon: "REST APIs" }
   ];
 
+  const marqueeTrackRef = useRef<HTMLDivElement | null>(null);
+  const marqueeTimelineRef = useRef<gsap.core.Timeline | null>(null);
+
+  useEffect(() => {
+    const track = marqueeTrackRef.current;
+
+    if (!track) {
+      return;
+    }
+
+    const totalWidth = track.scrollWidth / 2;
+
+    marqueeTimelineRef.current = gsap.timeline({ repeat: -1, defaults: { ease: 'none' } });
+    marqueeTimelineRef.current.to(track, {
+      x: -totalWidth,
+      duration: 18,
+      ease: 'none'
+    });
+  }, []);
+
+  const pauseMarquee = () => {
+    marqueeTimelineRef.current?.pause();
+  };
+
+  const resumeMarquee = () => {
+    marqueeTimelineRef.current?.play();
+  };
+
+  const marqueeItems = [...trustTechs, ...trustTechs];
+
   return (
     <div className="space-y-32 pb-24 relative dot-grid-bg">
       
@@ -42,7 +76,7 @@ export default function HomePage() {
             <div className="w-12 h-[2px] bg-primary-accent" />
             
             <h1 className="text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-primary-text leading-[1.1] font-sans">
-              Hi, I&apos;m Shweta. A Full Stack <span className="font-serif italic font-normal text-primary-accent">Software</span> Engineer & AI Developer.
+              Hi, I&apos;m Shweta. A Full Stack <span className="font-sans italic font-normal text-primary-accent">Software</span> Engineer & AI Developer.
             </h1>
 
             <p className="text-lg sm:text-xl text-secondary-text max-w-2xl leading-relaxed">
@@ -103,28 +137,45 @@ export default function HomePage() {
         </FadeIn>
       </section>
 
-      {/* 2. Trust Section (Scrolling row with Amber borders) */}
-      <section className="border-y border-primary-accent/15 py-10 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
-          <span className="text-[11px] font-bold uppercase tracking-widest text-muted-text">
-            Technologies I Use to Build Reliable Software
-          </span>
-          <div className="flex flex-nowrap overflow-x-auto gap-12 justify-start md:justify-center items-center pb-2 px-4 scrollbar-thin select-none">
-            {trustTechs.map((tech) => (
-              <div 
-                key={tech.name} 
-                className="flex flex-col items-center gap-1.5 shrink-0 group"
+      {/* 2. Trust Section (Marquee row with Amber borders) */}
+      <section className="border-y border-primary-accent/15 py-10 bg-white overflow-hidden">
+        <FadeIn delay={0.08}>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+            <motion.span
+              initial={{ opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.45, ease: 'easeOut' }}
+              className="inline-block text-[11px] font-bold uppercase tracking-widest text-muted-text"
+            >
+              Technologies I Use to Build Reliable Software
+            </motion.span>
+            <div
+              onMouseEnter={pauseMarquee}
+              onMouseLeave={resumeMarquee}
+              className="overflow-hidden px-4"
+            >
+              <div
+                ref={marqueeTrackRef}
+                className="flex w-max items-center gap-12 py-2 will-change-transform"
               >
-                <span className="text-sm font-bold text-secondary-text hover:text-primary-accent grayscale hover:grayscale-0 opacity-70 hover:opacity-100 transition-all duration-150">
-                  {tech.name}
-                </span>
-                <span className="text-[9px] font-mono text-muted-text opacity-0 group-hover:opacity-100 transition-opacity">
-                  {tech.name}
-                </span>
+                {marqueeItems.map((tech, index) => (
+                  <div
+                    key={`${tech.name}-${index}`}
+                    className="flex flex-col items-center gap-1.5 shrink-0 group"
+                  >
+                    <span className="text-sm font-bold text-secondary-text hover:text-primary-accent grayscale hover:grayscale-0 opacity-70 hover:opacity-100 transition-all duration-200">
+                      {tech.name}
+                    </span>
+                    <span className="text-[9px] font-sans text-muted-text opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                      {tech.name}
+                    </span>
+                  </div>
+                ))}
               </div>
-            ))}
+            </div>
           </div>
-        </div>
+        </FadeIn>
       </section>
 
       {/* 3. About Section with Code Console illustration */}
@@ -132,7 +183,7 @@ export default function HomePage() {
         <FadeIn>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div className="space-y-6">
-              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-primary-text font-serif">
+              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-primary-text font-sans">
                 Building Scalable Software That Solves Real Business Problems
               </h2>
               <p className="text-secondary-text leading-relaxed">
@@ -162,11 +213,11 @@ export default function HomePage() {
                   <span className="w-2.5 h-2.5 rounded-full bg-border-strong" />
                   <span className="w-2.5 h-2.5 rounded-full bg-border-strong" />
                 </div>
-                <span className="text-xs text-muted-text font-mono">shweta@engineering ~</span>
+                <span className="text-xs text-muted-text font-sans">shweta@engineering ~</span>
               </div>
-              <div className="font-mono text-xs text-secondary-text space-y-2.5">
+              <div className="font-sans text-xs text-secondary-text space-y-2.5">
                 <p className="text-primary-accent font-semibold">{"// Mission Statement"}</p>
-                <p className="text-primary-text italic font-serif">&quot;I translate client business goals into highly functional, robust, and lightning-fast software code.&quot;</p>
+                <p className="text-primary-text italic font-sans">&quot;I translate client business goals into highly functional, robust, and lightning-fast software code.&quot;</p>
                 <br />
                 <p className="text-slate-mid font-semibold">{"// Core Skillsets"}</p>
                 <p className="text-primary-text">{"const engineer = {"}</p>
@@ -185,7 +236,7 @@ export default function HomePage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <FadeIn>
           <div className="text-center max-w-3xl mx-auto space-y-4 mb-16">
-            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-primary-text font-serif">
+            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-primary-text font-sans">
               Services I Offer
             </h2>
             <p className="text-secondary-text">
@@ -219,7 +270,7 @@ export default function HomePage() {
           <div className="text-center pt-10">
             <Link href="/services">
               <Button variant="text" className="gap-1.5 group text-sm font-semibold">
-                Explore All 10 Services <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                Explore All Services <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Button>
             </Link>
           </div>
@@ -230,7 +281,7 @@ export default function HomePage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <FadeIn>
           <div className="max-w-3xl space-y-4 mb-16">
-            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-primary-text font-serif">
+            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-primary-text font-sans">
               Featured Work
             </h2>
             <p className="text-secondary-text">
@@ -249,7 +300,7 @@ export default function HomePage() {
                 <span className="bg-accent-soft text-accent-hover px-2.5 py-0.5 rounded-badge text-xs font-semibold">
                   {spotlightProject.category}
                 </span>
-                <span className="text-[10px] font-mono text-muted-text uppercase tracking-wider font-bold">Featured Spotlight</span>
+                <span className="text-[10px] font-sans text-muted-text uppercase tracking-wider font-bold">Featured Spotlight</span>
               </div>
               
               <h3 className="text-2xl font-bold text-primary-text">
@@ -262,7 +313,7 @@ export default function HomePage() {
 
               <div className="flex flex-wrap gap-1.5">
                 {spotlightProject.tags.map((tag) => (
-                  <span key={tag} className="text-[10px] font-mono text-secondary-text bg-surface-raised border border-border-custom px-2 py-0.5 rounded-badge">
+                  <span key={tag} className="text-[10px] font-sans text-secondary-text bg-surface-raised border border-border-custom px-2 py-0.5 rounded-badge">
                     {tag}
                   </span>
                 ))}
@@ -294,7 +345,7 @@ export default function HomePage() {
                     <span className="bg-accent-soft text-accent-hover px-2.5 py-0.5 rounded-badge text-[11px] font-semibold">
                       {project.category}
                     </span>
-                    <span className="text-[9px] font-mono text-muted-text font-bold uppercase tracking-wider">Production</span>
+                    <span className="text-[9px] font-sans text-muted-text font-bold uppercase tracking-wider">Production</span>
                   </div>
                   
                   <h3 className="text-base font-bold text-primary-text group-hover:text-primary-accent transition-colors">
@@ -307,7 +358,7 @@ export default function HomePage() {
 
                   <div className="flex flex-wrap gap-1.5 pt-2">
                     {project.tags.slice(0, 3).map((tag) => (
-                      <span key={tag} className="text-[9px] font-mono text-secondary-text bg-surface-raised border border-border-custom px-1.5 py-0.5 rounded-badge">
+                      <span key={tag} className="text-[9px] font-sans text-secondary-text bg-surface-raised border border-border-custom px-1.5 py-0.5 rounded-badge">
                         {tag}
                       </span>
                     ))}
@@ -328,7 +379,7 @@ export default function HomePage() {
           <div className="text-center pt-10">
             <Link href="/projects">
               <Button variant="text" className="gap-1.5 group text-sm font-semibold">
-                Explore All 8 Projects <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                Explore All Projects <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Button>
             </Link>
           </div>
@@ -339,7 +390,7 @@ export default function HomePage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <FadeIn>
           <div className="text-center max-w-3xl mx-auto space-y-4 mb-16">
-            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-primary-text font-serif">
+            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-primary-text font-sans">
               My Engineering Process
             </h2>
             <p className="text-secondary-text">
@@ -354,7 +405,7 @@ export default function HomePage() {
                 className="bg-white border border-border-custom rounded-card p-4 shadow-card-resting hover:border-primary-accent/40 transition-all duration-150 relative flex flex-col space-y-3 overflow-hidden group"
               >
                 {/* Large low-opacity numeral decoration in background */}
-                <div className="absolute top-1 right-2 text-4xl font-extrabold font-mono text-stone-100 select-none -z-10 group-hover:text-accent-soft/40 transition-colors">
+                <div className="absolute top-1 right-2 text-4xl font-extrabold font-sans text-stone-100 select-none -z-10 group-hover:text-accent-soft/40 transition-colors">
                   {p.step}
                 </div>
                 
@@ -362,7 +413,7 @@ export default function HomePage() {
                   <div className="flex items-center gap-1.5">
                     {/* Active step connector dot */}
                     <span className="w-1.5 h-1.5 bg-primary-accent rounded-full" />
-                    <span className="text-xs font-mono font-bold text-primary-text">{p.step}</span>
+                    <span className="text-xs font-sans font-bold text-primary-text">{p.step}</span>
                   </div>
                 </div>
                 
@@ -378,7 +429,7 @@ export default function HomePage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <FadeIn>
           <div className="text-center max-w-3xl mx-auto space-y-4 mb-16">
-            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-primary-text font-serif">
+            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-primary-text font-sans">
               Why Hire Me?
             </h2>
             <p className="text-secondary-text">
@@ -417,7 +468,7 @@ export default function HomePage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <FadeIn>
           <div className="text-center max-w-3xl mx-auto space-y-4 mb-16">
-            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-primary-text font-serif">
+            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-primary-text font-sans">
               Frequently Asked Questions
             </h2>
             <p className="text-secondary-text">
@@ -432,7 +483,7 @@ export default function HomePage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <FadeIn>
           <div className="border border-border-custom bg-white p-8 md:p-12 rounded-card text-center space-y-6 shadow-card-resting relative overflow-hidden">
-            <h2 className="text-3xl font-extrabold tracking-tight text-primary-text sm:text-4xl font-serif">
+            <h2 className="text-3xl font-extrabold tracking-tight text-primary-text sm:text-4xl font-sans">
               Let&apos;s Build Something Powerful Together
             </h2>
             <p className="text-base text-secondary-text max-w-xl mx-auto leading-relaxed">

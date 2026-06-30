@@ -24,7 +24,7 @@ export default function ProjectsPage() {
       <FadeIn>
         <div className="max-w-3xl space-y-4">
           <div className="w-12 h-[2px] bg-primary-accent" />
-          <h1 className="text-4xl font-extrabold tracking-tight text-primary-text sm:text-5xl font-serif">
+          <h1 className="text-4xl font-extrabold tracking-tight text-primary-text sm:text-5xl font-sans">
             Featured Projects
           </h1>
           <p className="text-lg text-secondary-text leading-relaxed">
@@ -80,7 +80,7 @@ export default function ProjectsPage() {
                     <span className="bg-accent-soft text-accent-hover px-2.5 py-0.5 rounded-badge text-[11px] font-semibold">
                       {project.category}
                     </span>
-                    <span className="text-[9px] font-mono text-muted-text font-bold uppercase tracking-wider">Production</span>
+                    <span className="text-[9px] font-sans text-muted-text font-bold uppercase tracking-wider">Production</span>
                   </div>
 
                   <h2 className="text-xl font-bold text-primary-text group-hover:text-primary-accent transition-colors">
@@ -93,7 +93,7 @@ export default function ProjectsPage() {
 
                   <div className="flex flex-wrap gap-1.5 pt-2">
                     {project.tags.map((tag) => (
-                      <span key={tag} className="text-[9px] font-mono text-secondary-text bg-surface-raised border border-border-custom px-1.5 py-0.5 rounded-badge">
+                      <span key={tag} className="text-[9px] font-sans text-secondary-text bg-surface-raised border border-border-custom px-1.5 py-0.5 rounded-badge">
                         {tag}
                       </span>
                     ))}

@@ -87,12 +87,7 @@ export const SERVICES: Service[] = [
     description: "Integration of business pipelines and automation of repetitive daily tasks using platforms like n8n.",
     features: ["n8n flow configuration", "Webhooks management", "Auto email notification sequences", "CRM data synchronization"]
   },
-  {
-    id: "maintenance",
-    title: "Website Maintenance & Support",
-    description: "Ongoing code updates, speed performance audits, security patching, and bug fixes to keep your platform online 24/7.",
-    features: ["Page speed optimization", "Security audits & fixes", "Regular updates & dependency patches", "Rapid response error logs"]
-  }
+  
 ];
 
 export const PROJECTS: Project[] = [

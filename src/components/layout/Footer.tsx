@@ -32,7 +32,7 @@ export const Footer: React.FC = () => {
           {/* Social Links */}
           <div className="flex items-center space-x-4">
             <a 
-              href="https://github.com/shweta-ladne" 
+              href="https://github.com/shweta155" 
               target="_blank" 
               rel="noopener noreferrer"
               className="text-muted-text hover:text-primary-accent transition-colors p-2 hover:bg-white/5 rounded-full"
@@ -41,7 +41,7 @@ export const Footer: React.FC = () => {
               <Github className="w-5 h-5" />
             </a>
             <a 
-              href="https://linkedin.com/in/shwetaladne" 
+              href="https://www.linkedin.com/in/shweta-ladne/" 
               target="_blank" 
               rel="noopener noreferrer"
               className="text-muted-text hover:text-primary-accent transition-colors p-2 hover:bg-white/5 rounded-full"
@@ -62,7 +62,7 @@ export const Footer: React.FC = () => {
         <div className="mt-8 pt-8 border-t border-slate-mid flex flex-col sm:flex-row items-center justify-between text-xs text-muted-text gap-4">
           <p>© {currentYear} Shweta Ladne. All rights reserved.</p>
           <p className="flex items-center space-x-1">
-            <span>Designed for Apple + Craft.do + Stripe simplicity.</span>
+            <span>Designed By Shweta Ladne.</span>
           </p>
         </div>
       </div>

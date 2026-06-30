@@ -83,8 +83,8 @@ export function getPersonSchema() {
     "url": "https://shwetaladne.com",
     "jobTitle": "Full Stack Software Engineer & AI Developer",
     "sameAs": [
-      "https://github.com/shweta-ladne",
-      "https://linkedin.com/in/shwetaladne"
+      "https://github.com/shweta155",
+      "https://www.linkedin.com/in/shweta-ladne/"
     ],
     "description": "Full Stack Software Engineer specializing in Next.js, Node.js, AI Solutions, and business workflow automations."
   };

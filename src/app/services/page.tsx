@@ -41,7 +41,7 @@ export default function ServicesPage() {
       <FadeIn>
         <div className="max-w-3xl space-y-4">
           <div className="w-12 h-[2px] bg-primary-accent" />
-          <h1 className="text-4xl font-extrabold tracking-tight text-primary-text sm:text-5xl font-serif">
+          <h1 className="text-4xl font-extrabold tracking-tight text-primary-text sm:text-5xl font-sans">
             Services I Offer
           </h1>
           <p className="text-lg text-secondary-text leading-relaxed">
@@ -90,13 +90,18 @@ export default function ServicesPage() {
       {/* Bottom Conversion Section */}
       <FadeIn>
         <div className="bg-slate-dark text-white p-8 md:p-12 rounded-card text-center space-y-6 relative overflow-hidden shadow-card-resting">
-          <h2 className="text-2xl font-bold font-serif">Need a Custom Technology Stack?</h2>
+          <h2 className="text-2xl font-bold font-sans">Need a Custom Technology Stack?</h2>
           <p className="text-sm text-muted-text max-w-xl mx-auto leading-relaxed">
             I adapt layouts, frameworks, databases, and microservices to match your exact corporate or development environment requirements.
           </p>
           <div className="pt-2">
             <Link href="/contact">
-              <Button variant="primary" size="lg" className="bg-white text-slate-900 hover:bg-stone-100 active:bg-stone-200">
+              <Button
+                variant="primary"
+                size="lg"
+                type="button"
+                className="relative z-10 !bg-white !text-slate-900 hover:!bg-stone-100 active:!bg-stone-200 font-semibold shadow-sm"
+              >
                 Discuss Your Requirements
               </Button>
             </Link>
