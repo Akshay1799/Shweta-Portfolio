@@ -22,7 +22,7 @@ export const Footer: React.FC = () => {
           {/* Minimal Navigation */}
           <nav className="flex flex-wrap items-center justify-center gap-6 text-sm text-muted-text">
             <Link href="/" className="transition-colors hover:text-primary-accent">Home</Link>
-            <Link href="/services" className="transition-colors hover:text-primary-accent">Services</Link>
+            {/* <Link href="/services" className="transition-colors hover:text-primary-accent">Services</Link> */}
             <Link href="/projects" className="transition-colors hover:text-primary-accent">Projects</Link>
             <Link href="/blog" className="transition-colors hover:text-primary-accent">Blog</Link>
             <Link href="/contact" className="transition-colors hover:text-primary-accent">Contact</Link>

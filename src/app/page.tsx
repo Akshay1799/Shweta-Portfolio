@@ -95,7 +95,7 @@ export default function HomePage() {
                   View Projects
                 </Button>
               </Link>
-             88
+             
             </div>
 
             {/* Technology chips */}
@@ -228,7 +228,8 @@ export default function HomePage() {
         </FadeIn>
       </section>
 
-      {/* 4. Services Grid (3-column grid, no inner CTAs, left-accent borders) */}
+      {/*
+      4. Services Grid (3-column grid, no inner CTAs, left-accent borders)
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <FadeIn>
           <div className="text-center max-w-3xl mx-auto space-y-4 mb-16">
@@ -272,6 +273,7 @@ export default function HomePage() {
           </div>
         </FadeIn>
       </section>
+      */}
 
       {/* 5. Asymmetric Projects Section */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
